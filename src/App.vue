@@ -1,5 +1,6 @@
 <script setup>
 import CalcTitlebar from './components/CalcTitlebar.vue'
+import CalcDisplay from './components/CalcDisplay.vue'
 </script>
 
 <template>
@@ -8,7 +9,7 @@ import CalcTitlebar from './components/CalcTitlebar.vue'
       <CalcTitlebar />
       <div class="calc-body">
         <div class="calc-panel">
-          <div class="placeholder display" data-role="display">显示屏</div>
+          <CalcDisplay />
           <div class="placeholder memory-row" data-role="memory">记忆键行</div>
           <div class="placeholder keypad" data-role="keypad">
             <span class="keypad__label">键位区</span>
@@ -58,13 +59,6 @@ import CalcTitlebar from './components/CalcTitlebar.vue'
   border-radius: var(--calc-placeholder-radius, 4px);
   color: var(--calc-placeholder-text, #8a8a8a);
   font-size: 12px;
-}
-
-.display {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 112px;
 }
 
 .memory-row {
