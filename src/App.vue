@@ -5,8 +5,10 @@ import CalcMemoryRow from './components/CalcMemoryRow.vue'
 import CalcKeypad from './components/CalcKeypad.vue'
 import CalcHistory from './components/CalcHistory.vue'
 import { useCalculator } from './composables/useCalculator.js'
+import { useKeyboard } from './composables/useKeyboard.js'
 
 const { value, expression, memoryFlag, press, pressMemory } = useCalculator()
+useKeyboard(press)
 </script>
 
 <template>
