@@ -1,11 +1,11 @@
 <script setup>
-// 本轮只搭窗口骨架，三个分区先以占位块呈现，功能留到后续轮次接入
+import CalcTitlebar from './components/CalcTitlebar.vue'
 </script>
 
 <template>
   <main class="stage">
     <section class="calc-window">
-      <header class="window-bar">计算器</header>
+      <CalcTitlebar />
       <div class="calc-body">
         <div class="calc-panel">
           <div class="placeholder display" data-role="display">显示屏</div>
@@ -36,15 +36,6 @@
   box-shadow: var(--calc-window-shadow, 0 8px 24px rgba(0, 0, 0, 0.18));
   /* 裁掉子元素直角，保证标题栏顶边与窗口圆角贴合 */
   overflow: hidden;
-}
-
-.window-bar {
-  display: flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 600;
 }
 
 .calc-body {
