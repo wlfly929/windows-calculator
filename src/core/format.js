@@ -1,5 +1,5 @@
-// 有效位数；Windows 计算器按 16 位收敛，这里先取 15 留出后续单独修正的空间
-export const MAX_SIGNIFICANT = 15
+// 有效位数；与 Windows 计算器一致
+export const MAX_SIGNIFICANT = 16
 
 // 把二进制浮点运算的尾部误差收敛到可展示的精度，非有限值统一交给上层按错误处理
 export function normalize(value) {
