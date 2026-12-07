@@ -1,4 +1,4 @@
-import { formatEntry } from './format.js'
+import { formatEntry, formatNumber, normalize } from './format.js'
 
 // 输入位数上限；Windows 11 计算器的数字输入限制为 16 位
 export const MAX_INPUT_DIGITS = 16
@@ -7,6 +7,14 @@ export const MAX_INPUT_DIGITS = 16
 export const ERROR_MESSAGE = {
   divideByZero: '除数不能为零',
   notValidInput: '无效输入'
+}
+
+// 运算符键与显示屏符号的映射；减号、乘号用 U+2212 / U+00D7，与 Windows 计算器的字形一致
+export const OP_SYMBOL = {
+  add: '+',
+  sub: '−',
+  mul: '×',
+  div: '÷'
 }
 
 /**
@@ -107,6 +115,62 @@ export function inputDot(state) {
     return
   }
   state.entry += '.'
+}
+
+// 四则运算的纯计算；未知运算符时原样返回右操作数，避免抛错打乱状态
+// 注意保留 JS 原生的 NaN / Infinity，交给 applyResult 统一判定错误
+// 用 switch 而非函数表，让 "div 以外不产生特殊值" 这件事在代码里直接可见
+export function compute(left, right, op) {
+  switch (op) {
+    case 'add':
+      return left + right
+    case 'sub':
+      return left - right
+    case 'mul':
+      return left * right
+    case 'div':
+      return left / right
+    default:
+      return right
+  }
+}
+
+// 把计算结果收敛回状态：非有限值只可能是除零，置错误态并清掉挂起运算符
+function applyResult(state, result) {
+  const value = normalize(result)
+  if (!Number.isFinite(value)) {
+    state.error = 'divideByZero'
+    state.op = null
+    state.fresh = true
+    state.expression = ''
+    return
+  }
+  // 存文本形态与手输保持一致，后续输入与格式化走同一条路径
+  state.entry = String(value)
+}
+
+// 按下运算符：固化当前值作为左操作数，并把算式回显到显示屏
+export function setOperator(state, op) {
+  if (state.error) {
+    return
+  }
+  if (state.op && state.fresh) {
+    // 连续按运算符通常是在纠正选择，只替换符号，不重复计算
+    state.op = op
+  } else {
+    if (state.op) {
+      // 已有挂起运算，先把上一段算完，连续运算才能给出中间结果
+      applyResult(state, compute(state.acc, Number(state.entry), state.op))
+      if (state.error) {
+        return
+      }
+    }
+    state.acc = Number(state.entry)
+    state.op = op
+    state.fresh = true
+    state.justEvaluated = false
+  }
+  state.expression = `${formatNumber(state.acc)} ${OP_SYMBOL[op]}`
 }
 
 // 显示屏主数值：错误态展示对应文案，否则按输入串格式化

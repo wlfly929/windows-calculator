@@ -1,10 +1,12 @@
 import { computed, reactive } from 'vue'
 import {
+  OP_SYMBOL,
   createState,
   displayExpression,
   displayValue,
   inputDigit,
-  inputDot
+  inputDot,
+  setOperator
 } from '../core/calculator.js'
 
 export function useCalculator() {
@@ -22,6 +24,11 @@ export function useCalculator() {
     }
     if (key === 'dot') {
       inputDot(state)
+      return
+    }
+    // 运算符键在 OP_SYMBOL 中有登记才交给 core，未实现的按键继续静默忽略
+    if (key in OP_SYMBOL) {
+      setOperator(state, key)
     }
   }
 
