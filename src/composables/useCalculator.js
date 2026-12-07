@@ -4,6 +4,7 @@ import {
   createState,
   displayExpression,
   displayValue,
+  equals,
   inputDigit,
   inputDot,
   setOperator
@@ -24,6 +25,10 @@ export function useCalculator() {
     }
     if (key === 'dot') {
       inputDot(state)
+      return
+    }
+    if (key === 'equals') {
+      equals(state)
       return
     }
     // 运算符键在 OP_SYMBOL 中有登记才交给 core，未实现的按键继续静默忽略

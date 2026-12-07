@@ -3,6 +3,9 @@ import { formatEntry, formatNumber, normalize } from './format.js'
 // 输入位数上限；Windows 11 计算器的数字输入限制为 16 位
 export const MAX_INPUT_DIGITS = 16
 
+// 历史记录最多保留的条数，防止长时间使用后无限增长
+const HISTORY_LIMIT = 50
+
 // 错误文案键与展示文案的映射，state.error 只存键名，展示层统一查表
 export const ERROR_MESSAGE = {
   divideByZero: '除数不能为零',
@@ -171,6 +174,56 @@ export function setOperator(state, op) {
     state.justEvaluated = false
   }
   state.expression = `${formatNumber(state.acc)} ${OP_SYMBOL[op]}`
+}
+
+// 历史记录最新在前，超出上限时从尾部截断
+function pushHistory(state, expression, result) {
+  state.history.unshift({ expression, result })
+  if (state.history.length > HISTORY_LIMIT) {
+    state.history.length = HISTORY_LIMIT
+  }
+}
+
+// 按下等号：结算挂起运算并记录快照；无挂起运算时重复上一次二元运算
+export function equals(state) {
+  if (state.error) {
+    return
+  }
+  if (state.op) {
+    const op = state.op
+    const left = state.acc
+    // fresh 表示运算符后没输入新数字，此时右操作数沿用左操作数，5 + = 得 10
+    const operand = state.fresh ? left : Number(state.entry)
+    const text = `${formatNumber(left)} ${OP_SYMBOL[op]} ${formatNumber(operand)} =`
+    applyResult(state, compute(left, operand, op))
+    // 除零失败不写历史，错误提示由显示屏单独承担
+    if (state.error) {
+      return
+    }
+    // 记录本次横式的完整信息，供连按等号重复同一运算
+    state.lastOp = op
+    state.lastOperand = operand
+    state.op = null
+    state.acc = null
+    state.expression = text
+    state.fresh = true
+    state.justEvaluated = true
+    pushHistory(state, text, formatNumber(Number(state.entry)))
+    return
+  }
+  if (state.lastOp) {
+    // 连按等号：把当前结果当作新的左操作数，重复上一次的二元运算
+    const left = Number(state.entry)
+    const text = `${formatNumber(left)} ${OP_SYMBOL[state.lastOp]} ${formatNumber(state.lastOperand)} =`
+    applyResult(state, compute(left, state.lastOperand, state.lastOp))
+    if (state.error) {
+      return
+    }
+    state.expression = text
+    state.fresh = true
+    state.justEvaluated = true
+    pushHistory(state, text, formatNumber(Number(state.entry)))
+  }
 }
 
 // 显示屏主数值：错误态展示对应文案，否则按输入串格式化
