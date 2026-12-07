@@ -2,6 +2,7 @@
 import CalcTitlebar from './components/CalcTitlebar.vue'
 import CalcDisplay from './components/CalcDisplay.vue'
 import CalcMemoryRow from './components/CalcMemoryRow.vue'
+import CalcKeypad from './components/CalcKeypad.vue'
 </script>
 
 <template>
@@ -12,9 +13,7 @@ import CalcMemoryRow from './components/CalcMemoryRow.vue'
         <div class="calc-panel">
           <CalcDisplay />
           <CalcMemoryRow />
-          <div class="placeholder keypad" data-role="keypad">
-            <span class="keypad__label">键位区</span>
-          </div>
+          <CalcKeypad class="panel-keypad" />
         </div>
         <aside class="panel-history" data-role="history">历史记录</aside>
       </div>
@@ -53,26 +52,6 @@ import CalcMemoryRow from './components/CalcMemoryRow.vue'
   flex-direction: column;
   gap: 8px;
   padding: 0 8px 8px;
-}
-
-.placeholder {
-  border: 1px dashed var(--calc-placeholder-border, #d2d2d2);
-  border-radius: var(--calc-placeholder-radius, 4px);
-  color: var(--calc-placeholder-text, #8a8a8a);
-  font-size: 12px;
-}
-
-.keypad {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-}
-
-.keypad__label {
-  /* 占位文字横跨四列居中，等键位真正铺进来再移除 */
-  grid-column: 1 / -1;
-  justify-self: center;
-  align-self: center;
 }
 
 .panel-history {
