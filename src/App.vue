@@ -3,6 +3,7 @@ import CalcTitlebar from './components/CalcTitlebar.vue'
 import CalcDisplay from './components/CalcDisplay.vue'
 import CalcMemoryRow from './components/CalcMemoryRow.vue'
 import CalcKeypad from './components/CalcKeypad.vue'
+import CalcHistory from './components/CalcHistory.vue'
 </script>
 
 <template>
@@ -15,7 +16,7 @@ import CalcKeypad from './components/CalcKeypad.vue'
           <CalcMemoryRow />
           <CalcKeypad class="panel-keypad" />
         </div>
-        <aside class="panel-history" data-role="history">历史记录</aside>
+        <CalcHistory class="panel-history" />
       </div>
     </section>
   </main>
@@ -55,12 +56,8 @@ import CalcKeypad from './components/CalcKeypad.vue'
 }
 
 .panel-history {
+  /* 宽度与分隔线属于窗口级布局，组件内部只管自己的结构与间距 */
   flex: 0 0 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-left: 1px solid var(--calc-divider, #e5e5e5);
-  color: var(--calc-placeholder-text, #8a8a8a);
-  font-size: 12px;
 }
 </style>
