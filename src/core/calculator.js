@@ -120,6 +120,50 @@ export function inputDot(state) {
   state.entry += '.'
 }
 
+// CE 只撤当前操作数、保留挂起运算，方便输错一个数后改正继续算
+export function clearEntry(state) {
+  if (state.error) {
+    resetCalculation(state)
+    return
+  }
+  state.entry = '0'
+  state.fresh = true
+  state.justEvaluated = false
+}
+
+// C 连带撤掉挂起运算，记忆与历史由 resetCalculation 保留
+export function clearAll(state) {
+  resetCalculation(state)
+}
+
+// 退格：展示结果或刚求值时输入串不是在编辑的数字，不应被破坏
+export function backspace(state) {
+  if (state.error) {
+    resetCalculation(state)
+    return
+  }
+  if (state.fresh || state.justEvaluated) {
+    return
+  }
+  state.entry = state.entry.slice(0, -1)
+  // 删空或只剩负号时回到初始 0，避免出现 '-' 这种无法解析的中间串
+  if (state.entry === '' || state.entry === '-') {
+    state.entry = '0'
+  }
+}
+
+// 正负号切换；0 变 -0 是合法中间态，由后续数字输入决定最终符号
+export function toggleSign(state) {
+  if (state.error) {
+    return
+  }
+  if (state.entry.startsWith('-')) {
+    state.entry = state.entry.slice(1)
+  } else {
+    state.entry = '-' + state.entry
+  }
+}
+
 // 四则运算的纯计算；未知运算符时原样返回右操作数，避免抛错打乱状态
 // 注意保留 JS 原生的 NaN / Infinity，交给 applyResult 统一判定错误
 // 用 switch 而非函数表，让 "div 以外不产生特殊值" 这件事在代码里直接可见

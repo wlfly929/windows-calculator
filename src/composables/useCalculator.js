@@ -1,13 +1,17 @@
 import { computed, reactive } from 'vue'
 import {
   OP_SYMBOL,
+  backspace,
+  clearAll,
+  clearEntry,
   createState,
   displayExpression,
   displayValue,
   equals,
   inputDigit,
   inputDot,
-  setOperator
+  setOperator,
+  toggleSign
 } from '../core/calculator.js'
 
 export function useCalculator() {
@@ -29,6 +33,22 @@ export function useCalculator() {
     }
     if (key === 'equals') {
       equals(state)
+      return
+    }
+    if (key === 'ce') {
+      clearEntry(state)
+      return
+    }
+    if (key === 'c') {
+      clearAll(state)
+      return
+    }
+    if (key === 'back') {
+      backspace(state)
+      return
+    }
+    if (key === 'negate') {
+      toggleSign(state)
       return
     }
     // 运算符键在 OP_SYMBOL 中有登记才交给 core，未实现的按键继续静默忽略
