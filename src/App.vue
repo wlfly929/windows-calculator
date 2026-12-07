@@ -6,7 +6,7 @@ import CalcKeypad from './components/CalcKeypad.vue'
 import CalcHistory from './components/CalcHistory.vue'
 import { useCalculator } from './composables/useCalculator.js'
 
-const { value, expression, press } = useCalculator()
+const { value, expression, memoryFlag, press, pressMemory } = useCalculator()
 </script>
 
 <template>
@@ -15,8 +15,8 @@ const { value, expression, press } = useCalculator()
       <CalcTitlebar />
       <div class="calc-body">
         <div class="calc-panel">
-          <CalcDisplay :expression="expression" :value="value" />
-          <CalcMemoryRow />
+          <CalcDisplay :expression="expression" :value="value" :memory-flag="memoryFlag" />
+          <CalcMemoryRow @memory="pressMemory" />
           <CalcKeypad class="panel-keypad" @command="press" />
         </div>
         <CalcHistory class="panel-history" />

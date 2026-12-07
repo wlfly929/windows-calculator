@@ -247,6 +247,33 @@ export function applyPercent(state) {
     : percentText
 }
 
+// 记忆键：ms/m-plus/m-minus 以当前显示值为操作数，mc/mr 恢复或写回记忆值
+export function memoryAction(state, action) {
+  // 错误态下只有清除记忆有意义，其余记忆操作不应带着坏值继续
+  if (state.error && action !== 'mc') {
+    return
+  }
+  if (action === 'mc') {
+    state.memory = 0
+    return
+  }
+  if (action === 'mr') {
+    // 记忆值当作一段新输入写回 entry，fresh 让下一次数字输入整体覆盖
+    state.entry = String(normalize(state.memory))
+    state.fresh = true
+    state.justEvaluated = false
+    return
+  }
+  const current = Number(state.entry)
+  if (action === 'ms') {
+    state.memory = normalize(current)
+  } else if (action === 'm-plus') {
+    state.memory = normalize(state.memory + current)
+  } else if (action === 'm-minus') {
+    state.memory = normalize(state.memory - current)
+  }
+}
+
 // 四则运算的纯计算；未知运算符时原样返回右操作数，避免抛错打乱状态
 // 注意保留 JS 原生的 NaN / Infinity，交给 applyResult 统一判定错误
 // 用 switch 而非函数表，让 "div 以外不产生特殊值" 这件事在代码里直接可见

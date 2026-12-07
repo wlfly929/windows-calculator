@@ -12,6 +12,7 @@ import {
   equals,
   inputDigit,
   inputDot,
+  memoryAction,
   setOperator,
   toggleSign
 } from '../core/calculator.js'
@@ -22,6 +23,10 @@ export function useCalculator() {
   // 展示派生值统一走 core 的格式化函数，组件不重复处理错误态与千分位
   const value = computed(() => displayValue(state))
   const expression = computed(() => displayExpression(state))
+
+  // 展示层需要的派生标记：记忆是否非空、当前挂起运算符
+  const memoryFlag = computed(() => state.memory !== 0)
+  const activeOp = computed(() => state.op)
 
   // 组件只派发按键语义（key），不关心运算规则；具体含义全部由 core 解释
   function press(key) {
@@ -68,5 +73,10 @@ export function useCalculator() {
     }
   }
 
-  return { state, value, expression, press }
+  // 记忆键同样只转发语义，具体规则全部在 core
+  function pressMemory(action) {
+    memoryAction(state, action)
+  }
+
+  return { state, value, expression, memoryFlag, activeOp, press, pressMemory }
 }
