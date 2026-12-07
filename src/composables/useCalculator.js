@@ -1,6 +1,7 @@
 import { computed, reactive } from 'vue'
 import {
   OP_SYMBOL,
+  applyPercent,
   applyUnary,
   backspace,
   clearAll,
@@ -55,6 +56,10 @@ export function useCalculator() {
     // 三个一元运算共用同一个入口，kind 即键名，规则全部留在 core
     if (key === 'recip' || key === 'sqr' || key === 'sqrt') {
       applyUnary(state, key)
+      return
+    }
+    if (key === 'percent') {
+      applyPercent(state)
       return
     }
     // 运算符键在 OP_SYMBOL 中有登记才交给 core，未实现的按键继续静默忽略

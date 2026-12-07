@@ -225,6 +225,28 @@ export function applyUnary(state, kind) {
     : unary
 }
 
+// 百分比：Windows 里 % 是上下文相关的，加减法表示「左操作数的百分之几」，乘除法表示「除以 100」
+export function applyPercent(state) {
+  if (state.error) {
+    return
+  }
+  const current = Number(state.entry)
+  const result =
+    state.op === 'add' || state.op === 'sub'
+      ? ((state.acc ?? 0) * current) / 100
+      : current / 100
+  const value = normalize(result)
+  // fresh 置 false，紧接着按等号时才能把百分比结果当作右操作数参与结算
+  state.entry = String(value)
+  state.fresh = false
+  state.justEvaluated = false
+  // 算式栏保留百分号原貌，不能把展示值换成除以 100 后的结果
+  const percentText = `${formatNumber(current)}%`
+  state.expression = state.op
+    ? `${formatNumber(state.acc)} ${OP_SYMBOL[state.op]} ${percentText}`
+    : percentText
+}
+
 // 四则运算的纯计算；未知运算符时原样返回右操作数，避免抛错打乱状态
 // 注意保留 JS 原生的 NaN / Infinity，交给 applyResult 统一判定错误
 // 用 switch 而非函数表，让 "div 以外不产生特殊值" 这件事在代码里直接可见
