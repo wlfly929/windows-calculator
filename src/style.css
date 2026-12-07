@@ -1,0 +1,19 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* Segoe UI 是微软自家界面字体，雅黑作为中文回退，保证与系统观感一致 */
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background-color: #f3f3f3;
+  color: #1f1f1f;
+}
