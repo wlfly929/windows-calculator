@@ -164,6 +164,67 @@ export function toggleSign(state) {
   }
 }
 
+// 一元运算在算式栏的展示形式，括号内为运算前的当前值
+function unaryExpression(kind, current) {
+  const text = formatNumber(current)
+  if (kind === 'recip') {
+    return `1/(${text})`
+  }
+  if (kind === 'sqr') {
+    return `sqr(${text})`
+  }
+  return `√(${text})`
+}
+
+// 一元运算的错误收尾：清空算式并阻断后续输入，直到下一次数字键触发整体重置
+function failUnary(state, errorKey) {
+  state.error = errorKey
+  state.fresh = true
+  state.expression = ''
+}
+
+// 对当前输入值执行一元运算；kind 取 recip / sqr / sqrt
+export function applyUnary(state, kind) {
+  if (state.error) {
+    return
+  }
+  const current = Number(state.entry)
+  // 0 没有倒数，显式置错比让 Infinity 流进 normalize 更直观
+  if (kind === 'recip' && current === 0) {
+    failUnary(state, 'divideByZero')
+    return
+  }
+  // 负数开方无实数解，属于无效输入而非除零
+  if (kind === 'sqrt' && current < 0) {
+    failUnary(state, 'notValidInput')
+    return
+  }
+  let result
+  switch (kind) {
+    case 'recip':
+      result = 1 / current
+      break
+    case 'sqr':
+      result = current * current
+      break
+    default:
+      result = Math.sqrt(current)
+  }
+  const value = normalize(result)
+  if (!Number.isFinite(value)) {
+    failUnary(state, 'divideByZero')
+    return
+  }
+  const unary = unaryExpression(kind, current)
+  state.entry = String(value)
+  state.fresh = true
+  state.justEvaluated = false
+  // 有挂起运算时把一元算式接在左操作数后面，算式栏才能还原完整过程
+  state.expression = state.op
+    ? `${formatNumber(state.acc)} ${OP_SYMBOL[state.op]} ${unary}`
+    : unary
+}
+
 // 四则运算的纯计算；未知运算符时原样返回右操作数，避免抛错打乱状态
 // 注意保留 JS 原生的 NaN / Infinity，交给 applyResult 统一判定错误
 // 用 switch 而非函数表，让 "div 以外不产生特殊值" 这件事在代码里直接可见
