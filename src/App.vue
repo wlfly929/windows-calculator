@@ -1,4 +1,5 @@
 <script setup>
+import { ref } from 'vue'
 import CalcTitlebar from './components/CalcTitlebar.vue'
 import CalcDisplay from './components/CalcDisplay.vue'
 import CalcMemoryRow from './components/CalcMemoryRow.vue'
@@ -18,12 +19,29 @@ const {
   recallHistory
 } = useCalculator()
 useKeyboard(press)
+
+// 主题与历史栏展开与否属于纯视图状态，不进入计算状态机
+const theme = ref('light')
+const historyOpen = ref(false)
+
+// 主题目前只切换标识，具体配色由下一阶段的 CSS 变量承接
+function toggleTheme() {
+  theme.value = theme.value === 'light' ? 'dark' : 'light'
+}
+
+function toggleHistory() {
+  historyOpen.value = !historyOpen.value
+}
 </script>
 
 <template>
   <main class="stage">
-    <section class="calc-window">
-      <CalcTitlebar />
+    <section class="calc-window" :class="`is-${theme}`">
+      <CalcTitlebar
+        :theme="theme"
+        @toggle-history="toggleHistory"
+        @toggle-theme="toggleTheme"
+      />
       <div class="calc-body">
         <div class="calc-panel">
           <CalcDisplay :expression="expression" :value="value" :memory-flag="memoryFlag" />
@@ -31,6 +49,7 @@ useKeyboard(press)
           <CalcKeypad class="panel-keypad" @command="press" />
         </div>
         <CalcHistory
+          v-if="historyOpen"
           class="panel-history"
           :items="historyItems"
           @clear="clearHistory"
