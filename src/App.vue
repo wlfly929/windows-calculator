@@ -12,6 +12,7 @@ const {
   value,
   expression,
   memoryFlag,
+  activeOp,
   historyItems,
   press,
   pressMemory,
@@ -46,7 +47,7 @@ function toggleHistory() {
         <div class="calc-panel">
           <CalcDisplay :expression="expression" :value="value" :memory-flag="memoryFlag" />
           <CalcMemoryRow @memory="pressMemory" />
-          <CalcKeypad class="panel-keypad" @command="press" />
+          <CalcKeypad class="panel-keypad" :active-op="activeOp" @command="press" />
         </div>
         <CalcHistory
           v-if="historyOpen"

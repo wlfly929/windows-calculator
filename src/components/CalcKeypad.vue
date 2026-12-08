@@ -1,4 +1,11 @@
 <script setup>
+defineProps({
+  activeOp: {
+    type: String,
+    default: null
+  }
+})
+
 const emit = defineEmits(['command'])
 
 // 键位顺序与 Windows 11 标准计算器保持一致；type 供样式阶段按键族分组，title 兜底触屏与读屏文案
@@ -48,7 +55,7 @@ const ROWS = [
       v-for="item in ROWS.flat()"
       :key="item.key"
       class="keypad-key"
-      :class="`keypad-key--${item.type}`"
+      :class="[`keypad-key--${item.type}`, { 'is-active': activeOp === item.key }]"
       type="button"
       :data-key="item.key"
       :title="item.title"
@@ -91,6 +98,13 @@ const ROWS = [
 
 .keypad-key--op {
   font-size: 20px;
+}
+
+/* 当前挂起的运算符用强调色常驻高亮，直到等号结算或清除 */
+.keypad-key--op.is-active {
+  background-color: var(--accent-bg, #005fb8);
+  border-color: var(--accent-border, rgba(0, 0, 0, 0.08));
+  color: var(--accent-text, #ffffff);
 }
 
 .keypad-key--equals {
