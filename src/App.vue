@@ -109,7 +109,7 @@ function toggleHistory() {
   border-left: 1px solid var(--panel-border, rgba(0, 0, 0, 0.07));
 }
 
-@media (max-width: 520px) {
+@media (max-width: 420px) {
   .stage {
     padding: 12px;
   }
@@ -118,7 +118,7 @@ function toggleHistory() {
     width: 100%;
   }
 
-  /* 窄屏没有横向空间并排，历史栏改为盖在面板上的抽屉，仍由标题栏按钮开关 */
+  /* 手机宽度才没空间并排，历史栏改为盖在面板上的抽屉，仍由标题栏按钮开关 */
   .panel-history {
     position: absolute;
     top: 44px;
