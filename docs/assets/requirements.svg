@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" font-family="'Segoe UI','Microsoft YaHei',sans-serif">
+  <rect width="800" height="450" fill="#f5f5f7"/>
+  <rect x="40" y="40" width="720" height="370" rx="12" fill="#ffffff" stroke="#d9d9de" stroke-dasharray="8 6"/>
+
+  <text x="400" y="200" font-size="20" font-weight="600" text-anchor="middle" fill="#5c5c5c">原始需求截图占位</text>
+  <text x="400" y="232" font-size="13" text-anchor="middle" fill="#9a9aa2">请将任务给出的原始需求截图另存为 docs/assets/requirements.png</text>
+  <text x="400" y="254" font-size="13" text-anchor="middle" fill="#9a9aa2">替换本占位文件后，把 README 中的引用地址同步修改</text>
+</svg>
