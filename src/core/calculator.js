@@ -274,6 +274,14 @@ export function memoryAction(state, action) {
   }
 }
 
+// 从历史回填结果：错误态一并清除，回填值当作一段新输入对待
+export function recallEntry(state, value) {
+  state.error = null
+  state.entry = String(normalize(value))
+  state.fresh = true
+  state.justEvaluated = false
+}
+
 // 四则运算的纯计算；未知运算符时原样返回右操作数，避免抛错打乱状态
 // 注意保留 JS 原生的 NaN / Infinity，交给 applyResult 统一判定错误
 // 用 switch 而非函数表，让 "div 以外不产生特殊值" 这件事在代码里直接可见

@@ -7,7 +7,16 @@ import CalcHistory from './components/CalcHistory.vue'
 import { useCalculator } from './composables/useCalculator.js'
 import { useKeyboard } from './composables/useKeyboard.js'
 
-const { value, expression, memoryFlag, press, pressMemory } = useCalculator()
+const {
+  value,
+  expression,
+  memoryFlag,
+  historyItems,
+  press,
+  pressMemory,
+  clearHistory,
+  recallHistory
+} = useCalculator()
 useKeyboard(press)
 </script>
 
@@ -21,7 +30,12 @@ useKeyboard(press)
           <CalcMemoryRow @memory="pressMemory" />
           <CalcKeypad class="panel-keypad" @command="press" />
         </div>
-        <CalcHistory class="panel-history" />
+        <CalcHistory
+          class="panel-history"
+          :items="historyItems"
+          @clear="clearHistory"
+          @select="recallHistory"
+        />
       </div>
     </section>
   </main>

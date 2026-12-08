@@ -13,9 +13,11 @@ import {
   inputDigit,
   inputDot,
   memoryAction,
+  recallEntry,
   setOperator,
   toggleSign
 } from '../core/calculator.js'
+import { parseDisplay } from '../core/format.js'
 
 export function useCalculator() {
   const state = reactive(createState())
@@ -27,6 +29,9 @@ export function useCalculator() {
   // 展示层需要的派生标记：记忆是否非空、当前挂起运算符
   const memoryFlag = computed(() => state.memory !== 0)
   const activeOp = computed(() => state.op)
+
+  // 历史侧栏直接消费 state.history，等号写入后列表自然更新
+  const historyItems = computed(() => state.history)
 
   // 组件只派发按键语义（key），不关心运算规则；具体含义全部由 core 解释
   function press(key) {
@@ -78,5 +83,26 @@ export function useCalculator() {
     memoryAction(state, action)
   }
 
-  return { state, value, expression, memoryFlag, activeOp, press, pressMemory }
+  // 清空历史只影响侧栏数据，不打断当前计算
+  function clearHistory() {
+    state.history = []
+  }
+
+  // 点历史条目把结果回填到显示屏；展示文本带千分位，需要 parseDisplay 还原成数字
+  function recallHistory(item) {
+    recallEntry(state, parseDisplay(item.result))
+  }
+
+  return {
+    state,
+    value,
+    expression,
+    memoryFlag,
+    activeOp,
+    historyItems,
+    press,
+    pressMemory,
+    clearHistory,
+    recallHistory
+  }
 }
