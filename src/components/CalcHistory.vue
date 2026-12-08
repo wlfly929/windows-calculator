@@ -31,8 +31,8 @@ const emit = defineEmits(['clear', 'select'])
           type="button"
           @click="emit('select', item)"
         >
-          <small class="history-entry__expression">{{ item.expression }}</small>
-          <strong class="history-entry__result">{{ item.result }}</strong>
+          <span class="history-entry__expression">{{ item.expression }}</span>
+          <span class="history-entry__result">{{ item.result }}</span>
         </button>
       </li>
     </ul>
@@ -121,20 +121,32 @@ const emit = defineEmits(['clear', 'select'])
   /* 每条记录整体右对齐，与 Windows 11 计算器历史栏的排布一致 */
   display: flex;
   flex-direction: column;
+  gap: 2px;
   align-items: flex-end;
   width: 100%;
-  padding: 4px 0;
+  padding: 2px 6px;
   border: 0;
   border-radius: 4px;
   background-color: transparent;
   color: var(--text-secondary, #5c5c5c);
+  /* 按钮默认不继承页面字体，显式继承保证与窗口一致的 Segoe 字形 */
+  font-family: inherit;
   font-size: 12px;
   text-align: right;
   cursor: pointer;
 }
 
+/* 条目可点击回填结果，悬停给弱底提示可交互 */
+.history-entry:hover {
+  background-color: var(--btn-hover-weak, rgba(0, 0, 0, 0.04));
+}
+
+.history-entry:focus-visible {
+  outline: 2px solid var(--focus-ring, #005fb8);
+  outline-offset: 1px;
+}
+
 .history-entry__result {
-  margin-top: 2px;
   color: var(--text-primary, #1a1a1a);
   font-size: 17px;
   font-weight: 600;
