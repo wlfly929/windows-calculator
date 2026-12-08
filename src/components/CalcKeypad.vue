@@ -62,7 +62,16 @@ const ROWS = [
       :aria-label="item.title"
       @click="emit('command', item.key)"
     >
-      {{ item.label }}
+      <svg
+        v-if="item.key === 'back'"
+        class="key-icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9L3 12l6-7Z" />
+        <path d="m12.4 9.6 4.8 4.8M17.2 9.6l-4.8 4.8" />
+      </svg>
+      <template v-else>{{ item.label }}</template>
     </button>
   </div>
 </template>
@@ -76,6 +85,10 @@ const ROWS = [
 
 .keypad-key {
   min-height: 47px;
+  /* flex 居中兼容文本与矢量图标两种内容，避免 svg 无法垂直居中 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--btn-border, rgba(0, 0, 0, 0.045));
   border-radius: 4px;
   background-color: var(--btn-bg, #fdfdfd);
@@ -98,6 +111,17 @@ const ROWS = [
 
 .keypad-key--op {
   font-size: 20px;
+}
+
+/* 退格图标用矢量绘制，规避部分 Windows 字体缺字形显示成方块的问题 */
+.key-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* 当前挂起的运算符用强调色常驻高亮，直到等号结算或清除 */
