@@ -70,10 +70,14 @@ function toggleHistory() {
 }
 
 .calc-window {
-  width: 348px;
-  border-radius: var(--calc-window-radius, 8px);
-  background-color: var(--calc-window-bg, #f3f3f3);
-  box-shadow: var(--calc-window-shadow, 0 8px 24px rgba(0, 0, 0, 0.18));
+  width: 356px;
+  border: 1px solid var(--win-border, rgba(0, 0, 0, 0.06));
+  border-radius: 8px;
+  /* 主题变量由 .calc-window.is-light / is-dark 提供，兜底值保证变量缺失时仍可读 */
+  background-color: var(--win-bg, #f3f3f3);
+  box-shadow: var(--win-shadow, 0 16px 40px rgba(0, 0, 0, 0.18));
+  /* 主题切换时只让背景与描边平滑过渡，避免整窗动画 */
+  transition: background-color 160ms ease, border-color 160ms ease;
   /* 裁掉子元素直角，保证标题栏顶边与窗口圆角贴合 */
   overflow: hidden;
 }
@@ -89,13 +93,14 @@ function toggleHistory() {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 0 8px 8px;
+  gap: 6px;
+  padding: 0 6px 6px;
 }
 
 .panel-history {
   /* 宽度与分隔线属于窗口级布局，组件内部只管自己的结构与间距 */
-  flex: 0 0 190px;
-  border-left: 1px solid var(--calc-divider, #e5e5e5);
+  flex: 0 0 196px;
+  padding: 8px;
+  border-left: 1px solid var(--panel-border, rgba(0, 0, 0, 0.07));
 }
 </style>

@@ -12,8 +12,31 @@ body,
 
 body {
   margin: 0;
-  /* Segoe UI 是微软自家界面字体，雅黑作为中文回退，保证与系统观感一致 */
-  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-  background-color: #f3f3f3;
-  color: #1f1f1f;
+  /* Segoe UI Variable Text 是 Windows 11 的界面字体，雅黑作为中文回退，保证与系统观感一致 */
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', '微软雅黑', sans-serif;
+  /* 中性浅灰打底 + 极轻径向渐变，模拟桌面背景的柔和光感 */
+  background-color: #e9e9ec;
+  background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.8), rgba(233, 233, 236, 0) 60%);
+  color: #1a1a1a;
+}
+
+/* 浅色主题的颜色令牌统一挂在窗口根节点上，组件内部只引用变量 */
+.calc-window.is-light {
+  --win-bg: #f3f3f3;
+  --win-border: rgba(0, 0, 0, 0.06);
+  --win-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  --text-primary: #1a1a1a;
+  --text-secondary: #5c5c5c;
+  --btn-bg: #fdfdfd;
+  --btn-border: rgba(0, 0, 0, 0.045);
+  --btn-func-bg: transparent;
+  --accent-bg: #005fb8;
+  --accent-border: rgba(0, 0, 0, 0.08);
+  --accent-text: #ffffff;
+  --panel-border: rgba(0, 0, 0, 0.07);
+}
+
+/* 选中文字使用强调色半透明，和 Windows 11 的选中观感一致 */
+::selection {
+  background-color: rgba(0, 95, 184, 0.28);
 }
