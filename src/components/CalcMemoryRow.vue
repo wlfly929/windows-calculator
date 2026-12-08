@@ -35,10 +35,15 @@ const MEMORY_ACTIONS = [
 }
 
 .memory-key {
-  height: 30px;
+  height: 32px;
   border: 0;
   background-color: transparent;
+  color: var(--text-secondary, #5c5c5c);
+  /* 按钮默认不继承页面字体，显式继承保证与窗口一致的 Segoe 字形 */
+  font-family: inherit;
   font-size: 12px;
   cursor: pointer;
+  /* 与主键盘区保持同一档过渡时长，按压手感一致 */
+  transition: background-color 90ms ease, border-color 90ms ease;
 }
 </style>

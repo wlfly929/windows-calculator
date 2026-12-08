@@ -68,19 +68,35 @@ const ROWS = [
 }
 
 .keypad-key {
-  min-height: 46px;
-  border: 0;
+  min-height: 47px;
+  border: 1px solid var(--btn-border, rgba(0, 0, 0, 0.045));
   border-radius: 4px;
-  background-color: transparent;
-  font-size: 17px;
+  background-color: var(--btn-bg, #fdfdfd);
+  color: var(--text-primary, #1a1a1a);
+  /* 按钮默认不继承页面字体，显式继承保证与窗口一致的 Segoe 字形 */
+  font-family: inherit;
+  font-size: 18px;
   cursor: pointer;
+  /* 背景与描边的快速过渡保证按压反馈跟手而不拖沓 */
+  transition: background-color 90ms ease, border-color 90ms ease;
 }
 
+/* 功能键保持透明底与透明描边（占住 1px 宽度），与数字键网格尺寸严格对齐 */
 .keypad-key--func {
+  background-color: var(--btn-func-bg, transparent);
+  border-color: transparent;
+  color: var(--text-secondary, #5c5c5c);
   font-size: 14px;
 }
 
-.keypad-key--equals {
+.keypad-key--op {
   font-size: 20px;
+}
+
+.keypad-key--equals {
+  background-color: var(--accent-bg, #005fb8);
+  border-color: var(--accent-border, rgba(0, 0, 0, 0.08));
+  color: var(--accent-text, #ffffff);
+  font-size: 22px;
 }
 </style>
