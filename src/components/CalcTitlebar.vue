@@ -113,6 +113,20 @@ const themeActionLabel = computed(() =>
   cursor: pointer;
 }
 
+/* 图标按钮三态与记忆键同档：hover 弱底、active 稍强底、键盘聚焦用强调色描边 */
+.icon-button:hover {
+  background-color: var(--btn-hover-weak, rgba(0, 0, 0, 0.04));
+}
+
+.icon-button:active {
+  background-color: var(--btn-hover, #f4f4f4);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--focus-ring, #005fb8);
+  outline-offset: 1px;
+}
+
 .title-block {
   display: flex;
   align-items: baseline;

@@ -46,4 +46,17 @@ const MEMORY_ACTIONS = [
   /* 与主键盘区保持同一档过渡时长，按压手感一致 */
   transition: background-color 90ms ease, border-color 90ms ease;
 }
+
+.memory-key:hover {
+  background-color: var(--btn-hover-weak, rgba(0, 0, 0, 0.04));
+}
+
+.memory-key:active {
+  background-color: var(--btn-hover, #f4f4f4);
+}
+
+.memory-key:focus-visible {
+  outline: 2px solid var(--focus-ring, #005fb8);
+  outline-offset: 1px;
+}
 </style>

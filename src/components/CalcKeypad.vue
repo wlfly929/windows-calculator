@@ -113,4 +113,33 @@ const ROWS = [
   color: var(--accent-text, #ffffff);
   font-size: 22px;
 }
+
+/* 交互态按「基础 → 特定」顺序声明，靠后覆盖靠前，避免依赖提升优先级 */
+.keypad-key:hover {
+  background-color: var(--btn-hover, #f4f4f4);
+}
+
+/* 功能键本身透明底，hover 用更浅一档，避免整键变成白色块 */
+.keypad-key--func:hover {
+  background-color: var(--btn-hover-weak, rgba(0, 0, 0, 0.04));
+}
+
+.keypad-key--equals:hover,
+.keypad-key--op.is-active:hover {
+  background-color: var(--accent-hover, #1a6fc4);
+}
+
+.keypad-key:active {
+  background-color: var(--btn-active, #eaeaea);
+}
+
+.keypad-key--equals:active,
+.keypad-key--op.is-active:active {
+  background-color: var(--accent-active, #0f5aa3);
+}
+
+.keypad-key:focus-visible {
+  outline: 2px solid var(--focus-ring, #005fb8);
+  outline-offset: 1px;
+}
 </style>

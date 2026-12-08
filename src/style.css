@@ -30,10 +30,16 @@ body {
   --btn-bg: #fdfdfd;
   --btn-border: rgba(0, 0, 0, 0.045);
   --btn-func-bg: transparent;
+  --btn-hover: #f4f4f4;
+  --btn-active: #eaeaea;
+  --btn-hover-weak: rgba(0, 0, 0, 0.04);
   --accent-bg: #005fb8;
   --accent-border: rgba(0, 0, 0, 0.08);
   --accent-text: #ffffff;
+  --accent-hover: #1a6fc4;
+  --accent-active: #0f5aa3;
   --panel-border: rgba(0, 0, 0, 0.07);
+  --focus-ring: #005fb8;
 }
 
 /* 选中文字使用强调色半透明，和 Windows 11 的选中观感一致 */
