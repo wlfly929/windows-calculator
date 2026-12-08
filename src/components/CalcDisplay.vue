@@ -68,7 +68,8 @@ defineProps({
 
 .display-value {
   font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
-  font-size: 44px;
+  /* 窄屏随视口收缩，30px 下限保证 16 位数字仍能完整显示 */
+  font-size: clamp(30px, 12vw, 44px);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.6px;

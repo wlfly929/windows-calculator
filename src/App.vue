@@ -71,7 +71,11 @@ function toggleHistory() {
 }
 
 .calc-window {
+  /* 定位上下文：窄屏时历史侧栏改为绝对定位抽屉，需要以窗口为参照 */
+  position: relative;
   width: 356px;
+  /* 容器比 356px 窄时（窄屏）跟随父级收缩，避免横向溢出 */
+  max-width: 100%;
   border: 1px solid var(--win-border, rgba(0, 0, 0, 0.06));
   border-radius: 8px;
   /* 主题变量由 .calc-window.is-light / is-dark 提供，兜底值保证变量缺失时仍可读 */
@@ -103,5 +107,27 @@ function toggleHistory() {
   flex: 0 0 196px;
   padding: 8px;
   border-left: 1px solid var(--panel-border, rgba(0, 0, 0, 0.07));
+}
+
+@media (max-width: 520px) {
+  .stage {
+    padding: 12px;
+  }
+
+  .calc-window {
+    width: 100%;
+  }
+
+  /* 窄屏没有横向空间并排，历史栏改为盖在面板上的抽屉，仍由标题栏按钮开关 */
+  .panel-history {
+    position: absolute;
+    top: 44px;
+    right: 0;
+    bottom: 0;
+    width: 216px;
+    background-color: var(--win-bg, #f3f3f3);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+    z-index: 2;
+  }
 }
 </style>
